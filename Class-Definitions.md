@@ -29,15 +29,38 @@
 ## 1.2. Input
 ### **Member Functions**
 | Function | Description |
-| `static bool IsKeyDown(const int keycode)` |  |
-| `static bool IsKeyUp(const int keycode)` |  |
-| `static bool IsMouseButtonDown(const int button)` |  |
-| `static bool IsMouseButtonUp(const int button)` |  |
-| `static int GetMouseX()` |  |
+| --- | --- |
+| `static bool IsKeyDown(const int keycode)` | Get if a JE_KEY is currently being pressed |
+| `static bool IsKeyUp(const int keycode)` | Inversion of `IsKeyDown` |
+| `static bool IsMouseButtonDown(const int button)` | Get if a JE_MOUSEBUTTON is currently being pressed |
+| `static bool IsMouseButtonUp(const int button)` | Inversion of `IsMouseButtonDown` |
+| `static int GetMouseX()` | Gets the x position of the cursor in screen coordinates |
+| `static int GetMouseY()` | Gets the y position of the cursor in screen coordinates |
+| `static std::pair<int, int> GetMousePosition()` | Gets the x and y position of the cursor in screen coordinates |
 
 ### **Remarks**
+- Some keys might not work correctly as of right now. If you find any please report as a bug in the Issues tab
 
 ## 1.3. Layer
+### **Protected Members**
+| Member | Description |
+| --- | --- |
+| `std::string name` | The layer name (defaults to "Layer" if the base class constructor is not explicitly called) |
+
+### **Virtual Functions**
+| Function | Description |
+| --- | --- |
+| `~Layer()` | destructor |
+| `void OnEnable()` | Called when the layer is pushed into a [LayerSystem](#14-layersystem) |
+| `void OnDisable()` | Called when the layer is popped from a [LayerSystem](#14-layersystem) |
+| `void OnUpdate()` | Called once every gameloop iteration |
+| `void OnUpdate(Timestep deltaTime)` | Called once every gameloop iteration right before `OnUpdate()` - takes in a [timestep](#16-timestep) containing the amount of time the last gameloop iteration took |
+
+### **Member Functions**
+| Function | Description |
+| --- | --- |
+| `const std::string& GetName() const` | Gets the layer name |
+
 ## 1.4. LayerSystem
 ## 1.5. Logger
 ## 1.6. Timestep
