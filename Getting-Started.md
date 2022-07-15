@@ -34,7 +34,7 @@ public:
 }
 ```
 Extend the constructor of your application class to call `PushLayerBack(new ExampleLayer());` in order to atach the layer.<br/>
-The Layer class provides three member functions you might want to override in order to take control of the scene.<br/>
+The Layer class provides four member functions you might want to override in order to take control of the scene.<br/>
 | Method | Description |
 | --- | --- |
 | `void OnEnable()` | This function should include all your layer-specific initialization code. |
