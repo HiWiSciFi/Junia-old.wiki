@@ -12,7 +12,7 @@
 
 # 1. Core
 ## 1.1. Application
-### **Member Functions:**
+### **Member Functions**
 | Function | Description |
 | --- | --- |
 | `void Run()` | _For internal use only_ |
@@ -23,12 +23,19 @@
 | `Window& GetWindow() const` | Get a reference to the application [window](#18-window) |
 | `static Application& Get()` | Get the main [application](#11-application) |
 
-### **Remarks:**
+### **Remarks**
 - All layer related functions will be replaced in the future
 
 ## 1.2. Input
-### **Member Functions**:
+### **Member Functions**
+| Function | Description |
+| `static bool IsKeyDown(const int keycode)` |  |
+| `static bool IsKeyUp(const int keycode)` |  |
+| `static bool IsMouseButtonDown(const int button)` |  |
+| `static bool IsMouseButtonUp(const int button)` |  |
+| `static int GetMouseX()` |  |
 
+### **Remarks**
 
 ## 1.3. Layer
 ## 1.4. LayerSystem
