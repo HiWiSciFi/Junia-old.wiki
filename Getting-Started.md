@@ -34,7 +34,15 @@ public:
 }
 ```
 Extend the constructor of your application class to call `PushLayerBack(new ExampleLayer());` in order to atach the layer.<br/>
-The Layer class provides three methods you might want to override in order to take control of the scene. All your layer-specific initializeation code should be in the `void OnEnable()` method whereas cleanup code should be in the corresponding `void OnDisable()` method. It is not guaranteed that your layer will be maintained in memory after the `OnDisable()` function has been called but there is also no guarantee that it might be reenabled at some later point where it should be handled as a copletely new layer. The last and arguably most important method ist `void OnUpdate()` which is also provided as `void OnUpdate(Junia::Timestep deltaTime)`. These two methods are being called once every iteration of the gameloop and therefore should not contain any loading / blocking code if possible (it might be helpful to know that the method taking in a deltaTime is always being called _before_ the version without). In application these methods might look something like this:
+The Layer class provides three member functions you might want to override in order to take control of the scene.<br/>
+| Method | Description |
+| --- | --- |
+| `void OnEnable()` | This function should include all your layer-specific initialization code. |
+| `void OnDisable()` | This function should include all your layer-specific deinitialization code. |
+| `void OnUpdate()` | This function is called once every gameloop iteration. |
+| `void OnUpdate(Junia::Timestep deltaTime)` | Same as `OnUpdate()` but also takes in the deltaTime for time-dependent calculations. |
+
+In application these member functions might look something like this:
 
 ```cpp
 void OnEnable() override
