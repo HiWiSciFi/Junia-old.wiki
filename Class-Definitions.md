@@ -202,8 +202,8 @@ __These functions are not in the class definition__
 
 ### Remarks
 - Subscribers who have subscribed to the EventSystem instead of any particular event will always be notified __first__ when dispatching
-- When triggering an event using the `Trigger` function, may invalidate the event pointer passed into it.
-- When triggering an event using the `Trigger` function, Junia will take care of freeing event associated memory
+- Triggering an event using the `Trigger` function, may invalidate the event pointer passed into it.
+- When triggering an event using the `Trigger` function then Junia will take care of freeing event associated memory
 
 ## 2.5 WindowEvents
 
