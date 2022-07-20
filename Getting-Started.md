@@ -33,14 +33,14 @@ public:
     ExampleLayer() : Junia::Layer("ExampleLayer") { }
 }
 ```
-Extend the constructor of your application class to call `PushLayerBack(new ExampleLayer());` in order to atach the layer.<br/>
+Extend the constructor of your application class to call `PushLayerBack(new ExampleLayer());` in order to attach the layer.<br/>
 The Layer class provides four member functions you might want to override in order to take control of the scene.<br/>
-| Method | Description |
+| Function | Description |
 | --- | --- |
-| `void OnEnable()` | This function should include all your layer-specific initialization code. |
-| `void OnDisable()` | This function should include all your layer-specific deinitialization code. |
-| `void OnUpdate()` | This function is called once every gameloop iteration. |
-| `void OnUpdate(Junia::Timestep deltaTime)` | Same as `OnUpdate()` but also takes in the deltaTime for time-dependent calculations. |
+| [`void OnEnable()`](../Class-Definitions#virtual-functions) | This function should include all your layer-specific initialization code. |
+| [`void OnDisable()`](../Class-Definitions#virtual-functions) | This function should include all your layer-specific deinitialization code. |
+| [`void OnUpdate()`](../Class-Definitions#virtual-functions) | This function is called once every gameloop iteration. |
+| [`void OnUpdate(Junia::Timestep deltaTime)`](../Class-Definitions#virtual-functions) | Same as `OnUpdate()` but also takes in the deltaTime for time-dependent calculations. |
 
 In application these member functions might look something like this:
 
