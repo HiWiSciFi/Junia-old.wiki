@@ -9,6 +9,25 @@
    - [Version](#17-version)
    - [Window](#18-window)
 2. [Events](#2-events)
+   - [EventCategory](#21-eventcategory)
+   - [EventType](#22-eventtype)
+   - [Event](#23-event)
+   - [EventSystem](#24-eventsystem)
+   - [WindowEvents](#25-windowevents)
+     - [WindowCloseEvent](#251-windowcloseevent)
+     - [WindowMoveEvent](#252-windowmoveevent)
+     - [WindowResizeEvent](#253-windowresizeevent)
+     - [WindowMaximizeEvent](#254-windowmaximizeevent)
+     - [WindowFocusEvent](#255-windowfocusevent)
+   - [MouseEvents](#26-mouseevents)
+     - [MouseMoveEvent](#261-mousemoveevent)
+     - [MouseButtonDownEvent](#262-mousebuttondownevent)
+     - [MouseButtonUpEvent](#263-mousebuttonupevent)
+     - [MouseScrollEvent](#264-mousescrollevent)
+   - [KeyboardEvents](#27-keyboardevents)
+     - [KeyboardKeyDownEvent](#271-keyboardkeyDownevent)
+     - [KeyboardKeyUpEvent](#272-keyboardkeyupevent)
+     - [KeyboardKeyCharEvent](#273-keyboardkeycharevent)
 
 # 1. Core
 ## 1.1. Application
@@ -147,3 +166,41 @@ __These functions are not in the class definition__
 - Since as of now it is not intended for the library user to interfere with this class, member functions and similar are not listed for now. If you want to control the Window you can take a look at the `Window.hpp` file.
 
 # 2. Events
+
+## 2.1 EventCategory
+
+## 2.2 EventType
+
+## 2.3 Event
+
+## 2.4 EventSystem
+
+## 2.5 WindowEvents
+
+### 2.5.1 WindowCloseEvent
+
+### 2.5.2 WindowMoveEvent
+
+### 2.5.3 WindowResizeEvent
+
+### 2.5.4 WindowMaximizeEvent
+
+### 2.5.5 WindowFocusEvent
+
+## 2.6 MouseEvents
+
+### 2.6.1 MouseMoveEvent
+
+### 2.6.2 MouseButtonDownEvent
+
+### 2.6.3 MouseButtonUpEvent
+
+### 2.6.4 MouseScrollEvent
+
+## 2.7 KeyboardEvents
+
+### 2.7.1 KeyboardKeyDownEvent
+
+### 2.7.2 KeyboardKeyUpEvent
+
+### 2.7.3 KeyboardKeyCharEvent
