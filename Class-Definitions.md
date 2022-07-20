@@ -12,7 +12,7 @@
 
 # 1. Core
 ## 1.1. Application
-### **Member Functions**
+### Member Functions
 | Function | Description |
 | --- | --- |
 | `void Run()` | _For internal use only_ |
@@ -23,11 +23,11 @@
 | `Window& GetWindow() const` | Get a reference to the application [window](#18-window) |
 | `static Application& Get()` | Get the main [application](#11-application) |
 
-### **Remarks**
+### Remarks
 - All layer related functions will be replaced in the future
 
 ## 1.2. Input
-### **Member Functions**
+### Member Functions
 | Function | Description |
 | --- | --- |
 | `static bool IsKeyDown(const int keycode)` | Get if a JE_KEY is currently being pressed |
@@ -38,16 +38,16 @@
 | `static int GetMouseY()` | Gets the y position of the cursor in screen coordinates |
 | `static std::pair<int, int> GetMousePosition()` | Gets the x and y position of the cursor in screen coordinates |
 
-### **Remarks**
+### Remarks
 - Some keys might not work correctly as of right now. If you find any please report as a bug in the Issues tab
 
 ## 1.3. Layer
-### **Protected Members**
+### Protected Members
 | Member | Description |
 | --- | --- |
 | `std::string name` | The layer name (defaults to "Layer" if the base class constructor is not explicitly called) |
 
-### **Virtual Functions**
+### Virtual Functions
 | Function | Description |
 | --- | --- |
 | `~Layer()` | destructor |
@@ -56,13 +56,13 @@
 | `void OnUpdate()` | Called once every gameloop iteration |
 | `void OnUpdate(Timestep deltaTime)` | Called once every gameloop iteration right before `OnUpdate()` - takes in a [timestep](#16-timestep) containing the amount of time the last gameloop iteration took |
 
-### **Member Functions**
+### Member Functions
 | Function | Description |
 | --- | --- |
 | `const std::string& GetName() const` | Gets the layer name |
 
 ## 1.4. LayerSystem
-### **Member Functions**
+### Member Functions
 | Function | Description |
 | --- | --- |
 | `LayerSystem()` | constructor |
@@ -74,7 +74,7 @@
 | `void IterateForward(const std::function<void(Layer* const layer)>& callback) const` | Iterates through the LayerStack and calls `callback` once for every [Layer](#13-layer). See [Examples](#examples) for more information on the callback |
 | `void IterateBackward(const std::function<void(Layer* const layer)>&) const` | Same as `IterateForward` but traverses the stack in reverse order |
 
-### **Examples**
+### Examples
 Iterate forwards over a LayerSystem
 ```cpp
 JELOG_INFO("LayerStack:");
@@ -83,12 +83,12 @@ layerSystem.IterateForward([](Layer* layer) {
 });
 ```
 
-### **Remarks**
+### Remarks
 - The primary use for this class is to manage the internal LayerStack but you may choose to use it to organize any stack you want
 - This class can be used without Junia being initialized
 
 ## 1.5. Logger
-### **Member Functions**
+### Member Functions
 | Function | Description |
 | --- | --- |
 | `Logger(const std::string& name)` | constructor (For internal use only: use `Create` instead) |
@@ -100,28 +100,28 @@ layerSystem.IterateForward([](Layer* layer) {
 | `void Error(const std::string fmt, ...) const` | logs a error level message |
 | `void Critical(const std::string fmt, ...) const` | logs a critical level message |
 
-### **Remarks**
+### Remarks
 - Class will be extended for file logging in the future but currently existing funcions will not be removed
 
 ## 1.6. Timestep
-### **Member Functions**
+### Member Functions
 | Function | Description |
 | --- | --- |
 | `Timestep([float time])` | creates a timestep with `time` seconds (defaults to 0) |
 | `float GetSeconds() const` | gets the value of the timestep in seconds |
 | `float GetMilliseconds() const` | gets the value of the timestep in milliseconds |
 
-### **Operators**
+### Operators
 | Operator | Description |
 | --- | --- |
 | `float()` | equivalent to [`GetSeconds()`](#member-functions-5) |
 
-### **Remarks**
+### Remarks
 - For readability it is recommended to use [`GetSeconds()`](#member-functions-5) instead of the [`float()`](#operators) operator
 - This class can be used without Junia being initialized
 
 ## 1.7. Version
-### **Member Functions**
+### Member Functions
 | Function | Description |
 | --- | --- |
 | `static unsigned int GetMajor()` | Gets the major version number of the compiled library |
@@ -130,7 +130,7 @@ layerSystem.IterateForward([](Layer* layer) {
 | `static const char* GetCompilationDate()` | Get the date of compilation of the compiled library |
 | `static const char* GetCompilationTime();` | Get the timestamp of compilation of the compiled library |
 
-### **Functions**
+### Functions
 __These functions are not in the class definition__
 | Function | Description |
 | --- | --- |
@@ -138,7 +138,7 @@ __These functions are not in the class definition__
 | `std::string GetHeaderVersion()` | Gets the Version of the header library as a string (For individual version numbers check `JE_VERSION_MAJOR`, `JE_VERSION_MINOR` and `JE_VERSION_PATCH`) |
 | `bool HeaderCompileVersionMatch()` | Gets if the headers match the currently linked library |
 
-### **Remarks**
+### Remarks
 - [`HeaderCompileVersionMatch()`](#functions) is being called during Junia initialization and in case of a version mismatch a warning will be logged. If your build does not print warnings (`JELOG_MAX_ERROR` or `JELOG_MAX_CRITICAL` defined) this message too will not be logged.
 - This class and the additional functions can be used without Junia being initialized
 
