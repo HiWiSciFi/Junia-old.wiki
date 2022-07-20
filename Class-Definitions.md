@@ -168,12 +168,42 @@ __These functions are not in the class definition__
 # 2. Events
 
 ## 2.1 EventCategory
+### Enum Class Values
+| Value | Description |
+| --- | --- |
+| `Input` | Events bound to user input (Keyboard, Mouse, etc.) |
+| `Window` | Events bound to window interaction (Scaling, moving, focus, etc.) |
 
 ## 2.2 EventType
+### Remarks
+- There is one value for each Event class (See below) each named like the class without the `Event` at the end
 
 ## 2.3 Event
+### Pure Virtual Member Functions
+| Function | Description |
+| --- | --- |
+| `EventType GetType() const` | Gets the type of the event |
+| `EventCategory GetCategory() const` | Gets the category the event belongs to |
+| `std::string ToString() const` | Returns a string that can be logged which contains the EventType and parameters |
+
+### Protected Member Functions
+| Function | Description |
+| --- | --- |
+| `Event()` | default constructor |
 
 ## 2.4 EventSystem
+### Member Functions
+| Function | Description |
+| --- | --- |
+| `void Subscribe(const std::function<bool(const Event&)>& callback)` | Subscribe to all Events (for examples see page about EventHandling) |
+| `void Trigger(Event* e)` | Triggers an event by queueing it in the event queue |
+| `void TriggerImmediate(const Event* e, [bool deletePtr])` | Triggers an event immediately by bypassing the event queue. `deletePtr` can be set to true in order for the EventSystem to handle freeing the associated memory (defaults to false) |
+| `void DispatchQueue()` | Dispatches the event queue and notifies all subscribers |
+
+### Remarks
+- Subscribers who have subscribed to the EventSystem instead of any particular event will always be notified __first__ when dispatching
+- When triggering an event using the `Trigger` function, may invalidate the event pointer passed into it.
+- When triggering an event using the `Trigger` function, Junia will take care of freeing event associated memory
 
 ## 2.5 WindowEvents
 
