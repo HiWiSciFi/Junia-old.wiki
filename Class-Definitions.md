@@ -71,13 +71,74 @@
 | `Layer* PushLayerBack(Layer* layer)` | Pushes a layer to the back of the layer stack (calls [`OnEnable()`](#13-layer) on the pushed layer) |
 | `Layer* PopLayerFront()` | Pops the front layer from the layer stack (calls [`OnDisable()`](#13-layer) on the pushed layer) |
 | `Layer* PopLayerBack()` |  Pops the back layer from the layer stack (calls [`OnDisable()`](#13-layer) on the pushed layer) |
+| `void IterateForward(const std::function<void(Layer* const layer)>& callback) const` | Iterates through the LayerStack and calls `callback` once for every [Layer](#13-layer). See [Examples](#examples) for more information on the callback |
+| `void IterateBackward(const std::function<void(Layer* const layer)>&) const` | Same as `IterateForward` but traverses the stack in reverse order |
+
+### **Examples**
+Iterate forwards over a LayerSystem
+```cpp
+JELOG_INFO("LayerStack:");
+layerSystem.IterateForward([](Layer* layer) {
+    JELOG_INFO("  - " JELOG_CSTR, layer->GetName().c_str());
+});
+```
 
 ### **Remarks**
 - The primary use for this class is to manage the internal LayerStack but you may choose to use it to organize any stack you want
 
 ## 1.5. Logger
+### **Member Functions**
+| Function | Description |
+| --- | --- |
+| `Logger(const std::string& name)` | constructor (For internal use only: use `Create` instead) |
+| `~Logger()` | destructor |
+| `static Ref<Logger> Create([const std::string& name])` | Creates a logger with the specified name (defaults to "Logger") |
+| `void Trace(const std::string fmt, ...) const` | logs a trace level message |
+| `void Info(const std::string fmt, ...) const` | logs a info level message |
+| `void Warn(const std::string fmt, ...) const` | logs a warning level message |
+| `void Error(const std::string fmt, ...) const` | logs a error level message |
+| `void Critical(const std::string fmt, ...) const` | logs a critical level message |
+
+### **Remarks**
+- Class will be extended for file logging in the future but currently existing funcions will not be removed
+
 ## 1.6. Timestep
+### **Member Functions**
+| Function | Description |
+| --- | --- |
+| `Timestep([float time])` | creates a timestep with `time` seconds (defaults to 0) |
+| `float GetSeconds() const` | gets the value of the timestep in seconds |
+| `float GetMilliseconds() const` | gets the value of the timestep in milliseconds |
+
+### **Operators**
+| Operator | Description |
+| --- | --- |
+| `float()` | equivalent to [`GetSeconds()`](#member-functions-5) |
+
+### **Remarks**
+- For readability it is recommended to use [`GetSeconds()`](#member-functions-5) instead of the [`float()`](#operators) operator
+
 ## 1.7. Version
+### **Member Functions**
+| Function | Description |
+| --- | --- |
+| `static unsigned int GetMajor()` | Gets the major version number of the compiled library |
+| `static unsigned int GetMinor()` | Gets the minor version number of the compiled library |
+| `static unsigned int GetPatch()` | Gets the patch version number of the compiled library |
+| `static const char* GetCompilationDate()` | Get the date of compilation of the compiled library |
+| `static const char* GetCompilationTime();` | Get the timestamp of compilation of the compiled library |
+
+### **Functions**
+__These functions are not in the class definition__
+| Function | Description |
+| --- | --- |
+| `std::string GetCompileVersion()` | Gets the Version of the compiled library as a string |
+| `std::string GetHeaderVersion()` | Gets the Version of the header library as a string (For individual version numbers check `JE_VERSION_MAJOR`, `JE_VERSION_MINOR` and `JE_VERSION_PATCH`) |
+| `bool HeaderCompileVersionMatch()` | Gets if the headers match the currently linked library |
+
+### **Remarks**
+- [`HeaderCompileVersionMatch()`](#functions) is being called during Junia initialization and in case of a version mismatch a warning will be logged. If your build does not print warnings (`JELOG_MAX_ERROR` or `JELOG_MAX_CRITICAL` defined) this message too will not be logged.
+
 ## 1.8. Window
 
 # 2. Events
