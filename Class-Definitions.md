@@ -85,6 +85,7 @@ layerSystem.IterateForward([](Layer* layer) {
 
 ### **Remarks**
 - The primary use for this class is to manage the internal LayerStack but you may choose to use it to organize any stack you want
+- This class can be used without Junia being initialized
 
 ## 1.5. Logger
 ### **Member Functions**
@@ -117,6 +118,7 @@ layerSystem.IterateForward([](Layer* layer) {
 
 ### **Remarks**
 - For readability it is recommended to use [`GetSeconds()`](#member-functions-5) instead of the [`float()`](#operators) operator
+- This class can be used without Junia being initialized
 
 ## 1.7. Version
 ### **Member Functions**
@@ -138,6 +140,7 @@ __These functions are not in the class definition__
 
 ### **Remarks**
 - [`HeaderCompileVersionMatch()`](#functions) is being called during Junia initialization and in case of a version mismatch a warning will be logged. If your build does not print warnings (`JELOG_MAX_ERROR` or `JELOG_MAX_CRITICAL` defined) this message too will not be logged.
+- This class and the additional functions can be used without Junia being initialized
 
 ## 1.8. Window
 
