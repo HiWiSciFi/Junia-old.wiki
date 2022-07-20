@@ -37,10 +37,10 @@ Extend the constructor of your application class to call `PushLayerBack(new Exam
 The Layer class provides four member functions you might want to override in order to take control of the scene.<br/>
 | Function | Description |
 | --- | --- |
-| [`void OnEnable()`](/wiki/Class-Definitions#virtual-functions) | This function should include all your layer-specific initialization code. |
-| [`void OnDisable()`](/wiki/Class-Definitions#virtual-functions) | This function should include all your layer-specific deinitialization code. |
-| [`void OnUpdate()`](/wiki/Class-Definitions#virtual-functions) | This function is called once every gameloop iteration. |
-| [`void OnUpdate(Junia::Timestep deltaTime)`](/wiki/Class-Definitions#virtual-functions) | Same as `OnUpdate()` but also takes in the deltaTime for time-dependent calculations. |
+| [`void OnEnable()`](../wiki/Class-Definitions#virtual-functions) | This function should include all your layer-specific initialization code. |
+| [`void OnDisable()`](../wiki/Class-Definitions#virtual-functions) | This function should include all your layer-specific deinitialization code. |
+| [`void OnUpdate()`](../wiki/Class-Definitions#virtual-functions) | This function is called once every gameloop iteration. |
+| [`void OnUpdate(Junia::Timestep deltaTime)`](../wiki/Class-Definitions#virtual-functions) | Same as `OnUpdate()` but also takes in the deltaTime for time-dependent calculations. |
 
 In application these member functions might look something like this:
 
