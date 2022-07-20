@@ -16,10 +16,10 @@
 | Function | Description |
 | --- | --- |
 | `void Run()` | _For internal use only_ |
-| `Layer* PushLayerFront(Layer* layer)` | Pushes a layer to the front of the layer stack (calls [`OnEnable()`](#13-layer) on the pushed layer) |
-| `Layer* PushLayerBack(Layer* layer)` | Pushes a layer to the back of the layer stack (calls [`OnEnable()`](#13-layer) on the pushed layer) |
-| `Layer* PopLayerFront()` | Pops the front layer from the layer stack (calls [`OnDisable()`](#13-layer) on the pushed layer) |
-| `Layer* PopLayerBack()` | Pops the back layer from the layer stack (calls [`OnDisable()`](#13-layer) on the pushed layer) |
+| `Layer* PushLayerFront(Layer* layer)` | See [LayerSystem](#member-functions-3) |
+| `Layer* PushLayerBack(Layer* layer)` | See [LayerSystem](#member-functions-3) |
+| `Layer* PopLayerFront()` | See [LayerSystem](#member-functions-3) |
+| `Layer* PopLayerBack()` | See [LayerSystem](#member-functions-3) |
 | `Window& GetWindow() const` | Get a reference to the application [window](#18-window) |
 | `static Application& Get()` | Get the main [application](#11-application) |
 
@@ -62,6 +62,19 @@
 | `const std::string& GetName() const` | Gets the layer name |
 
 ## 1.4. LayerSystem
+### **Member Functions**
+| Function | Description |
+| --- | --- |
+| `LayerSystem()` | constructor |
+| `~LayerSystem()` | destructor |
+| `Layer* PushLayerFront(Layer* layer)` | Pushes a layer to the front of the layer stack (calls [`OnEnable()`](#13-layer) on the pushed layer) |
+| `Layer* PushLayerBack(Layer* layer)` | Pushes a layer to the back of the layer stack (calls [`OnEnable()`](#13-layer) on the pushed layer) |
+| `Layer* PopLayerFront()` | Pops the front layer from the layer stack (calls [`OnDisable()`](#13-layer) on the pushed layer) |
+| `Layer* PopLayerBack()` |  Pops the back layer from the layer stack (calls [`OnDisable()`](#13-layer) on the pushed layer) |
+
+### **Remarks**
+- The primary use for this class is to manage the internal LayerStack but you may choose to use it to organize any stack you want
+
 ## 1.5. Logger
 ## 1.6. Timestep
 ## 1.7. Version
