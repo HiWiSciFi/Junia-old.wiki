@@ -143,5 +143,7 @@ __These functions are not in the class definition__
 - This class and the additional functions can be used without Junia being initialized
 
 ## 1.8. Window
+### Remarks
+- Since as of now it is not intended for the library user to interfere with this class member functions and similar are not listed for now. If you want to control the Window you can take a look at the `Window.hpp` file.
 
 # 2. Events
