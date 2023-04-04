@@ -1,3 +1,5 @@
+# WARNING -- THIS WIKI IS OUTDATED
+
 # Installing and linking Junia
 _**!!! As of now it is required to use the premade Testproject for development !!!**_<br/>
 Once you execute the project generation file (generates vs2022 project) all required files will be created!
