@@ -95,11 +95,22 @@ bool CreateEntity(EntityTraits traits);
 ```
 Although technically not required it is highly encouraged to also document non-shipped header files.
 
-# 1.4 Character Limit
+# 1.4 TODOs
+TODOs are to be formatted as [text comments](#12-comments) starting with `TODO(<username>): ` where `<username>` is replaced by your name or username. Do not assign other users to TODOs except if you have *CLEAR* and *EXPLICIT* permission from that user. Optionally if the TODO refers to a bug or a specific goal you may add brackets containing a clear identifier after the parentheses and before the colon. TODOs should be suffixed with the date they were created in brackets. The Date-Format to use is `[DD-MMM-YY]`.<br>
+TODOs are to be placed on the line above whatever they affect.<br>
+Example:
+```cpp
+// TODO(HiWiSciFi)[v2.0.0]: remove [05-Apr-23]
+void DeprecatedFunc() {
+	// ...
+}
+```
+
+# 1.5 Character Limit
 The general character limit per line is set at 80 characters. To improve code usability with grep and similar tools it is allowed for function declarations to exceed this limit and use up to 120 characters. The 80 character limit also applies to [comments](#12-comments) and [inline documentation](#13-inline-documentation). If you need to add line breaks in your parameters due to this limit you must make sure to keep parameter types and names on the same line.<br>
 The only exception to the 120 character line length limit are `using` declarations.
 
-# 1.5 `Using` Declarations
+# 1.6 `Using` Declarations
 To reduce the use of lengthy types use `using` declarations in the scope of your current class / namespace so that you can shorten the type name.<br>
 Example:
 ```cpp
@@ -110,9 +121,9 @@ std::unordered_map<std::type_index, std::vector<size_t>::iterator>& GetIteratorM
 using IteratorMapType = std::unordered_map<std::type_index, std::vector<size_t>::iterator>;
 IteratorMapType& GetIteratorMap();
 ```
-Using-Declarations may exceed the line chararcter limit as stated [here](#14-character-limit).
+Using-Declarations may exceed the line chararcter limit as stated [here](#15-character-limit).
 
-# 1.6 Braces
+# 1.7 Braces
 Open braces are always on the same line as the statement they belong to except they define a "freestanding" scope, in which case the opening and closing brace each are on a standalone line.<br>
 The braces of a `for`, `do`, `while` or `if` statement may be omitted if their content spans only one statement.<br>
 Empty braces have to include a space character and are the only instance where the closing brace may be placed on the same line as the opening brace.<br>
@@ -160,14 +171,14 @@ void func() {
 ```
 However keep in mind that multiplatform source files are discouraged (see [code guidelines](/03-Code-Guide.md)).
 
-# 1.7 Pointers and References
+# 1.8 Pointers and References
 Since an object being referred to by pointer or reference changes the amount of memory it uses compared to copying the object, the `*` or `&` indicating a value being a pointer or reference respectively are to be aligned with the type of the object pointed to.<br>
 Example:
 ```cpp
 Entity& func(int* val, const Component& comp);
 ```
 
-# 1.8 Parameters
+# 1.9 Parameters
 Function parameters are to be separated by a comma followed by a space.<br>
 Example:
 ```cpp
